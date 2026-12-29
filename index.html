@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة الشخصية مع الميل</title>
+<style>
+:root{--bg:#F6F0FF;--ink:#3A2F63;--v:#7B5CE0;--p:#F2709F;--card:#fff;--soft:#E7DCFB;--pink:#FFE1EE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1A33;--ink:#EEE8FF;--card:#2A2447;--soft:#3C3463;--pink:#4A2C45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1A33;--ink:#EEE8FF;--card:#2A2447;--soft:#3C3463;--pink:#4A2C45;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI","Noto Naskh Arabic","Geeza Pro",Arial,sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 24px}
+h1{margin:4px 0 10px;font-size:clamp(1.5rem,3.2vw,2.3rem);text-align:center;color:var(--v)}
+.stage{border-radius:28px;overflow:hidden;border:3px solid var(--soft);background:linear-gradient(135deg,#F3ECFF,#FFE6F1 70%,#fff)}
+.stage svg{display:block;width:100%;height:auto;direction:ltr}
+.cap{margin:12px 0;padding:12px 18px;border-radius:18px;background:var(--pink);font-size:clamp(1.05rem,2vw,1.4rem);text-align:center;min-height:3.4em;display:flex;align-items:center;justify-content:center}
+.panel{background:var(--card);border:3px solid var(--soft);border-radius:24px;padding:14px;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:inherit;font-size:clamp(1rem,1.9vw,1.3rem);font-weight:700;padding:10px 22px;border-radius:999px;border:3px solid var(--v);background:var(--card);color:var(--v);cursor:pointer;min-height:48px}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--p);outline-offset:2px}
+button.on{background:var(--v);color:#fff}
+button.go{background:var(--p);border-color:var(--p);color:#fff}
+button.go:hover{filter:brightness(.95)}
+button.alt{border-color:var(--p);color:var(--p)}
+button.alt:hover{background:var(--pink)}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sl label{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-bottom:4px}
+.sl output{color:var(--p);direction:ltr}
+input[type=range]{width:100%;direction:ltr;accent-color:var(--v);height:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>رحلة الشخصية مع الميل</h1>
+<div class="stage"><div id="badge" style="text-align:center;font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:700;color:#7B5CE0;direction:ltr;padding-top:6px">m = 0.0</div>
+<svg viewBox="0 -30 1000 640" role="img" aria-label="شخصية تمشي على خط في المستوى الإحداثي">
+<g id="grid"></g>
+<line x1="50" y1="300" x2="950" y2="300" stroke="#3A2F63" stroke-width="3"/>
+<polygon points="960,300 944,293 944,307" fill="#3A2F63"/>
+<line x1="500" y1="540" x2="500" y2="62" stroke="#3A2F63" stroke-width="3"/>
+<polygon points="500,52 493,68 507,68" fill="#3A2F63"/>
+<text x="988" y="284" font-size="26" font-weight="700" fill="#3A2F63" text-anchor="end">X</text>
+<text x="518" y="62" font-size="26" font-weight="700" fill="#3A2F63">Y</text>
+<g id="ticks" font-size="17" fill="#6a5f93" text-anchor="middle"></g>
+<line id="ln" stroke="#7B5CE0" stroke-width="8" stroke-linecap="round"/>
+<g id="flag"><line x1="0" y1="0" x2="0" y2="-46" stroke="#3A2F63" stroke-width="3"/><polygon points="0,-46 30,-36 0,-26" fill="#F2709F"/><circle r="6" fill="#7B5CE0"/></g>
+<circle id="st0" cx="500" cy="300" r="7" fill="#F2709F"/>
+
+<g id="tri" opacity="0"><line id="tr" stroke="#F2709F" stroke-width="5" stroke-dasharray="12 8"/><line id="tv" stroke="#17A596" stroke-width="5" stroke-dasharray="12 8"/><text id="trl" font-size="28" font-weight="700" fill="#D6457F" text-anchor="middle"></text><text id="tvl" font-size="28" font-weight="700" fill="#0E8577"></text></g>
+<g id="fx"><g id="mot" opacity="0" stroke="#7B5CE0" stroke-width="4" stroke-linecap="round"><line x1="40" y1="-30" x2="100" y2="-30"/><line x1="55" y1="-60" x2="125" y2="-60"/><line x1="40" y1="-90" x2="95" y2="-90"/></g></g>
+<g id="fig">
+ <g id="stars" opacity="0" font-size="24" fill="#FFC857" stroke="#E0A526" stroke-width="1"><text x="-12" y="-128">★</text><text x="-42" y="-92">★</text><text x="20" y="-94">★</text></g>
+ <g id="legA"><line x1="0" y1="0" x2="0" y2="40" stroke="#111" stroke-width="5" stroke-linecap="round"/></g>
+ <g id="legB"><line x1="0" y1="0" x2="0" y2="40" stroke="#111" stroke-width="5" stroke-linecap="round"/></g>
+ <ellipse cx="0" cy="-62" rx="14" ry="22" fill="#fff" stroke="#111" stroke-width="3"/>
+ <g id="armA"><line x1="0" y1="0" x2="0" y2="32" stroke="#111" stroke-width="4.5" stroke-linecap="round"/></g>
+ <g id="armB"><line x1="0" y1="0" x2="0" y2="32" stroke="#111" stroke-width="4.5" stroke-linecap="round"/></g>
+ <circle cx="0" cy="-97" r="13" fill="#111"/>
+ <circle cx="3" cy="-99" r="2.3" fill="#fff"/><circle cx="9" cy="-99" r="2.3" fill="#fff"/>
+ <g id="sweat" fill="#5BBDF5"><path id="d0" d="M0 0q-4 7 0 10q4-3 0-10z"/><path id="d1" d="M0 0q-4 7 0 10q4-3 0-10z"/><path id="d2" d="M0 0q-4 7 0 10q4-3 0-10z"/></g>
+</g>
+</svg>
+</div>
+<div class="cap" id="cap"></div>
+<div class="cap" id="frm" style="display:none;font-size:clamp(1.3rem,2.6vw,2rem);background:var(--soft)"></div>
+<div class="panel">
+ <div class="row" role="group" aria-label="المشاهد">
+  <button id="s1">أفقي</button><button id="s2">ميل بسيط</button><button id="s3">ميل شديد</button><button id="s4">ميل سالب بسيط</button><button id="s5">ميل سالب شديد</button><button id="s6">ميل غير معرّف</button>
+ </div>
+ <div class="row">
+  <button class="go" id="play">▶ امشي</button>
+  <button id="pause">⏸ إيقاف مؤقت</button>
+  <button id="reset">↺ إعادة من البداية</button>
+  <button class="alt" id="try">جرّبي الخط الشديد والتعثر</button>
+  <button id="sndb" aria-pressed="true">🔊 الصوت</button>
+  <button id="lawb">إظهار قانون الميل</button>
+ </div>
+ <div class="sl">
+  <div><label for="spd">سرعة المشي <output id="spdo"></output></label><input id="spd" type="range" min="0.3" max="2.5" step="0.1" value="1"></div>
+  <div><label for="pos">موقع الشخصية على الخط <output id="poso"></output></label><input id="pos" type="range" min="0" max="1000" step="1" value="0"></div>
+  <div><label for="ms">قيمة الميل <output id="mso"></output></label><input id="ms" type="range" min="-4" max="4" step="0.1" value="0"></div>
+  <div id="dxw" style="display:none"><label for="dx">عرض المثلث Δx <output id="dxo"></output></label><input id="dx" type="range" min="1" max="5" step="1" value="2"></div>
+ </div>
+</div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var OX=500,OY=300,U=76,YMAX=2.8,XMAX=5.5,ST=1.5;
+var vT=false,vD=0,XV=2,law=false,dxv=2,mT=0,mD=0,t=0,playing=false,speed=1,phase=0,state='ready',st=0,tp=.5,t0=0,t1=0,returning=false,amp=0,rot=0,time=0,last=0,dragPos=false,prevPh=0;
+// grid + ticks
+var g='',tk='';
+for(var i=-5;i<=5;i++){var x=OX+U*i;g+='<line x1="'+x+'" y1="'+(OY-U*3)+'" x2="'+x+'" y2="'+(OY+U*3)+'" stroke="#D9CCF5" stroke-width="1.5"/>';if(i)tk+='<text x="'+x+'" y="'+(OY+24)+'">'+i+'</text>'}
+for(var j=-3;j<=3;j++){var y=OY-U*j;g+='<line x1="'+(OX-U*5)+'" y1="'+y+'" x2="'+(OX+U*5)+'" y2="'+y+'" stroke="#D9CCF5" stroke-width="1.5"/>';if(j)tk+='<text x="'+(OX-10)+'" y="'+(y+6)+'" text-anchor="end">'+j+'</text>'}
+tk+='<text x="'+(OX-16)+'" y="'+(OY+24)+'">0</text>';
+[['الربع الأول',300,-190],['الربع الثاني',-300,-190],['الربع الثالث',-300,190],['الربع الرابع',300,190]].forEach(function(q){g+='<text x="'+(OX+q[1])+'" y="'+(OY+q[2])+'" font-size="22" font-weight="700" fill="#C3B4EE" text-anchor="middle">'+q[0]+'</text>'});
+$('grid').innerHTML=g;$('ticks').innerHTML=tk;
+function xEnd(m){var a=Math.abs(m);return a<0.001?XMAX:Math.min(XMAX,YMAX/a)}
+function pathLen(m){return 2*xEnd(m)*U*Math.sqrt(1+m*m)}
+function P(tt,m){var xe=xEnd(m),x=(2*tt-1)*xe;return[OX+U*x,OY-U*m*x]}
+function Pb(tt){var a=P(tt,mD);if(vD<0.001)return a;return[lerp(a[0],OX+U*XV,vD),lerp(a[1],OY+U*YMAX*(1-2*tt),vD)]}
+function lerp(a,b,u){return a+(b-a)*u}
+function setL(id,a,b,c,d){var l=$(id);l.setAttribute('x1',a);l.setAttribute('y1',b);l.setAttribute('x2',c);l.setAttribute('y2',d)}
+function fmt(v){return (Math.round(v*10)/10).toString()}
+var snd=true,AC=null,prevState='ready',lastStep=0,lastStepT=0;
+function ac(){if(!snd)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f1,f2,d,type,vol,delay){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain(),s=c.currentTime+(delay||0);o.type=type||'sine';o.frequency.setValueAtTime(f1,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(vol||0.15,s+0.01);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+0.02)}
+function noise(d,vol,fc,delay){var c=ac();if(!c)return;var n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=fc;g.gain.value=vol;s.buffer=b;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+(delay||0))}
+function step(){var now=performance.now();if(now-lastStepT<90)return;lastStepT=now;noise(0.07,0.25,Math.abs(mT)>=1?500:1100);if(mT>=0.9)tone(120,70,.1,'sine',.1)}
+function cheer(){[523,659,784,1047].forEach(function(f,i){tone(f,0,.22,'triangle',.14,i*.12)});tone(1047,0,.5,'triangle',.12,.5)}
+function onState(s){
+ if(s==='wobble'){[0,.3,.6].forEach(function(d,i){tone(430-i*40,300-i*40,.28,'triangle',.14,d)})}
+ else if(s==='slide'){if(mT>0)tone(900,180,1.5,'sine',.12);else tone(250,1000,1.4,'sine',.1)}
+ else if(s==='fall'){noise(.25,.5,400,.05);tone(150,50,.3,'sine',.35,.05);noise(.15,.3,350,.55);tone(120,55,.2,'sine',.2,.55)}
+ else if(s==='down'){[880,1175,1568].forEach(function(f,i){tone(f,0,.25,'sine',.1,i*.12)});[[311,294],[294,277],[277,220]].forEach(function(n,i){tone(n[0],n[1],i<2?.3:.7,'sawtooth',.06,.5+i*.33)})}
+}
+function eio(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
+function eob(u){var c=1.9,c3=c+1;return 1+c3*Math.pow(u-1,3)+c*Math.pow(u-1,2)}
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function setM(v){vT=false;mT=v;$('ms').value=v;if(state!=='ready'&&mT>=ST&&state==='down'){}}
+function scene(){return vT?6:mT>=ST?3:(mT>=0.25?2:(mT>-0.25?1:(mT>-ST?4:5)))}
+var CAPS={1:'الخط أفقي. هل تحتاج الشخصية إلى جهد كبير لتمشي عليه؟ ماذا تلاحظين؟',2:'الخط يرتفع قليلًا نحو اليمين. كيف تغيّر مشي الشخصية؟',3:'الخط شديد الانحدار. هل تستطيع الشخصية الصعود؟ ما السبب في رأيك؟',4:'الخط ينزل نحو اليمين. كيف تختلف مشية الشخصية هنا عن الصعود؟',5:'الخط ينزل بشدة. هل تستطيع الشخصية النزول بأمان؟ ماذا سيحدث؟',6:'الخط عمودي تمامًا. هل تستطيع الشخصية المشي عليه؟ ماذا نقول عن ميله؟'};
+function goScene(m){setM(m);playing=false;state='ready';returning=true}
+$('s1').onclick=function(){goScene(0)};
+$('s2').onclick=function(){goScene(0.5)};
+$('s3').onclick=function(){goScene(2)};
+$('s4').onclick=function(){goScene(-0.5)};
+$('s5').onclick=function(){goScene(-2)};
+$('s6').onclick=function(){goScene(4);vT=true};
+$('play').onclick=function(){
+ if(state==='down'){state='ready';returning=true}
+ else if(t>0.995&&state==='ready'){t=0}
+ playing=true};
+$('pause').onclick=function(){playing=false};
+$('reset').onclick=function(){playing=false;state='ready';returning=true};
+$('try').onclick=function(){if(Math.abs(mT)<ST)setM(2);state='ready';returning=true;playing=true};
+$('spd').oninput=function(){speed=+this.value};
+$('lawb').onclick=function(){law=!law;this.textContent=law?'إخفاء قانون الميل':'إظهار قانون الميل';this.className=law?'on':'';$('frm').style.display=law?'block':'none';$('dxw').style.display=law?'block':'none'};
+$('dx').oninput=function(){dxv=+this.value};
+$('sndb').onclick=function(){snd=!snd;this.textContent=snd?'🔊 الصوت':'🔇 الصوت';this.setAttribute('aria-pressed',snd);if(snd)tone(880,1100,.12,'sine',.1)};
+document.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'&&e.target.id!=='sndb')tone(660,880,.08,'sine',.08)});
+$('ms').oninput=function(){vT=false;mT=+this.value;if(state!=='ready'&&Math.abs(mT)<ST)state='ready'};
+var pos=$('pos');
+pos.addEventListener('pointerdown',function(){dragPos=true});
+window.addEventListener('pointerup',function(){dragPos=false});
+pos.oninput=function(){var n=this.value/1000;phase+=Math.abs(n-t)*pathLen(mD)*0.07;t=n;playing=false;state='ready';returning=false};
+
+function update(dt){
+ if(Math.abs(mT)<ST&&state!=='ready')state='ready';
+ mD+=(mT-mD)*Math.min(1,dt*6);if(Math.abs(mT-mD)<0.002)mD=mT;
+ vD+=((vT?1:0)-vD)*Math.min(1,dt*6);if(Math.abs((vT?1:0)-vD)<0.002)vD=vT?1:0;
+ var L=lerp(pathLen(mD),2*YMAX*U,vD),v=54*speed*(mD>=0?1/(1+0.5*mD):1+0.3*(-mD))*(vT?0.7:1)*dt;
+ if(returning){var d0=t;t+=(0-t)*Math.min(1,dt*4);if(t<0.003){t=0;returning=false}phase+=Math.abs(d0-t)*L*0.07}
+ else if(playing){
+  if(state==='ready'){
+   if(Math.abs(mT)>=ST){state='climb';st=0;if(vT){tp=Math.min(1,t+0.07)}else if(mT>0){tp=Math.min(Math.max(t+0.3,0.45),0.7);if(t>tp-0.05)tp=Math.min(1,t+0.05)}else{tp=Math.min(Math.max(t+0.25,0.3),0.5);if(t>tp-0.05)tp=Math.min(0.8,t+0.05)}}
+   else{t=Math.min(1,t+v/L);phase+=v*0.07;if(t>=1){playing=false;cheer()}}
+  }
+  if(state==='climb'){t=Math.min(tp,t+v/L);phase+=v*0.07;if(t>=tp){state='wobble';st=0}}
+  else if(state==='wobble'){st+=dt;if(st>1.3){state='slide';st=0;t0=t;t1=vT?Math.max(0,t-0.07):(mT>0?Math.max(0.3,t-0.12):Math.min(0.8,t+0.12))}}
+  else if(state==='slide'){st+=dt;var u=Math.min(1,st/1.6);t=t0+(t1-t0)*eio(u);if(u>=1){state='fall';st=0}}
+  else if(state==='fall'){st+=dt;if(st>1.5){state='down';playing=false}}
+ }
+}
+function render(dt){
+ var th=lerp(Math.atan(mD)*57.2958,90,vD),lean=vT?6:mD>=0.02?Math.min(26,mD*14+4):(mD<=-0.02?-Math.min(14,-mD*8):0);
+ var p=Pb(t),e=Pb(1);
+ var moving=Math.abs(phase-prevPh)>1e-4;prevPh=phase;
+ if(state!==prevState){onState(state);prevState=state}
+ var sk=Math.floor(phase/Math.PI);if(sk!==lastStep){lastStep=sk;if(moving&&!returning&&(state==='ready'||state==='climb'))step()}
+ amp+=((moving?26:0)-amp)*Math.min(1,dt*8);
+ var aL=amp*Math.sin(phase),aR=-aL,bL=-aL*0.9,bR=aL*0.9,rotT=lean+(moving&&mD>0.3?3:0),direct=false,sw=0,mot=0,stars=0;
+ if(state==='ready'){sw=playing||moving?cl((Math.abs(mD)-0.8)/1.2,0,1):0}
+ else if(state==='climb'){rotT=lean+(mD>0?4:-2);sw=0.9;aL=22*Math.sin(phase);aR=-aL;bL=-aL;bR=aL;if(vT){bL=150+20*Math.sin(phase);bR=-150-20*Math.sin(phase)}}
+ else if(state==='wobble'){direct=true;rot=(mD<0?22:lean)+9*Math.sin(st*13);var f=Math.sin(st*17);bL=120+35*f;bR=-120-35*Math.sin(st*17+1);aL=14*Math.sin(st*24);aR=-aL;sw=1}
+ else if(state==='slide'){direct=true;var u=Math.min(1,st/1.6);rot=lerp(lean,mD<0?16:-14,eio(u));bL=70+10*Math.sin(st*12);bR=-70;aL=22;aR=-14;sw=1;mot=1}
+ else if(state==='fall'){direct=true;var u2=Math.min(1,st/1.5),phi=vT?-90:(mD<0?90-th:-(90+th));rot=lerp(mD<0?16:-14,phi,eob(u2));bL=150;bR=-150;aL=38;aR=-30;sw=0.8;stars=u2>0.55?1:0}
+ else if(state==='down'){direct=true;rot=vT?-90:(mD<0?90-th:-(90+th));bL=110;bR=-120;aL=18;aR=-14;sw=0.5;stars=1}
+ if(!direct)rot+=(rotT-rot)*Math.min(1,dt*7);
+ $('fig').setAttribute('transform','translate('+p[0]+','+p[1]+') rotate('+rot+')');
+ $('legA').setAttribute('transform','translate(0,-40) rotate('+aL+')');
+ $('legB').setAttribute('transform','translate(0,-40) rotate('+aR+')');
+ $('armA').setAttribute('transform','translate(0,-78) rotate('+bL+')');
+ $('armB').setAttribute('transform','translate(0,-78) rotate('+bR+')');
+ $('stars').setAttribute('opacity',stars);
+ $('stars').setAttribute('transform','rotate('+(time*160)+' 0 -97)');
+ for(var i=0;i<3;i++){var f2=((time*1.1+i/3)%1),dx=[-24,22,-30][i];var d=$('d'+i);d.setAttribute('transform','translate('+dx+','+(-112+f2*30)+')');d.setAttribute('opacity',sw*(1-f2))}
+ $('fx').setAttribute('transform','translate('+p[0]+','+p[1]+') rotate('+(-th)+') scale('+(mD<0?-1:1)+',1)');
+ $('mot').setAttribute('opacity',mot*(0.6+0.4*Math.sin(time*30)));
+ var ln=$('ln');var s0=Pb(0);ln.setAttribute('x1',s0[0]);ln.setAttribute('y1',s0[1]);ln.setAttribute('x2',e[0]);ln.setAttribute('y2',e[1]);
+ $('flag').setAttribute('transform','translate('+e[0]+','+e[1]+')');
+ $('badge').textContent=vT?'m = غير معرّف':'m = '+mT.toFixed(1);
+ $('tri').setAttribute('opacity',law?1:0);
+ if(law){var s1=Pb(0),dx=vT?0:Math.min(dxv,Math.floor(2*xEnd(mD)*10)/10),ax=s1[0]+U*dx,by=vT?s1[1]-U*Math.min(dxv,5):s1[1]-U*mD*dx;
+  setL('tr',s1[0],s1[1],ax,s1[1]);setL('tv',ax,s1[1],ax,by);
+  var rl=$('trl');rl.setAttribute('x',(s1[0]+ax)/2);rl.setAttribute('y',s1[1]-12);rl.textContent='Δx = '+fmt(dx);
+  var vl=$('tvl');vl.setAttribute('x',ax+12);vl.setAttribute('y',(s1[1]+by)/2+8);vl.textContent='Δy = '+fmt(vT?Math.min(dxv,5):mD*dx);
+  $('frm').innerHTML='الميل = التغير في y ÷ التغير في x<br><span dir="ltr">m = Δy ÷ Δx = '+(vT?fmt(Math.min(dxv,5))+' ÷ 0 = غير معرّف</span><br>لا يمكن القسمة على صفر':fmt(mT*dx)+' ÷ '+fmt(dx)+' = '+mT.toFixed(1)+'</span>');
+  $('dxo').textContent=fmt(dx)}
+ var sc=scene();['s1','s2','s3','s4','s5','s6'].forEach(function(id,i){$(id).className=(i+1===sc)?'on':''});
+ $('cap').textContent=(t>=0.999&&state==='ready'&&Math.abs(mT)<ST)?'وصلت الشخصية إلى نهاية الخط! ماذا لاحظتِ أثناء الرحلة؟':(state==='down'?'تعثّرت الشخصية وسقطت! ماذا تستنتجين عن الخط الشديد الانحدار؟':CAPS[sc]);
+ if(!dragPos)pos.value=Math.round(t*1000);
+ $('poso').textContent=Math.round(t*100)+'%';
+ $('spdo').textContent='×'+speed.toFixed(1);
+ $('mso').textContent=vT?'غير معرّف':mT.toFixed(1);
+}
+function frame(ts){var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;time+=dt;update(dt);render(dt);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
